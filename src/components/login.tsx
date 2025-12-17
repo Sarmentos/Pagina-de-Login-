@@ -31,7 +31,7 @@ function Login({ onLogin }: Props) {
       <div className="login-card-wrapper">
         <div className="login-card">
           <div className="login-header">
-            <h2>Conecte-s</h2>
+            <h2>Conectar</h2>
             <div className="header-line"></div>
           </div>
 
