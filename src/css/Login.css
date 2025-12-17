@@ -1,44 +1,258 @@
-.login-container {
-  height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: linear-gradient(135deg, #1e3c72, #2a5298);
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.login-box {
-  background: #fff;
-  padding: 32px;
+body, html {
+  margin: 0;
+  padding: 0;
   width: 100%;
-  max-width: 380px;
-  border-radius: 8px;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+  height: 100%;
 }
 
-.login-box h2 {
+/* Container principal */
+.login-container {
+  min-height: 100vh;
+  width: 100vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0f172a 0%, #581c87 50%, #0f172a 100%);
+  position: relative;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Wrapper das estrelas */
+.stars-wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.stars,
+.stars2,
+.stars3 {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 200%;
+  background: transparent;
+}
+
+/* Animação das estrelas */
+@keyframes moveStars {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(-50%);
+  }
+}
+
+/* Camada 1 de estrelas - rápida */
+.stars {
+  background-image: 
+    radial-gradient(2px 2px at 20px 30px, #ffffff, transparent),
+    radial-gradient(2px 2px at 60px 70px, #ffffff, transparent),
+    radial-gradient(1px 1px at 50px 50px, #dddddd, transparent),
+    radial-gradient(1px 1px at 130px 80px, #ffffff, transparent),
+    radial-gradient(2px 2px at 90px 10px, #eeeeee, transparent),
+    radial-gradient(1px 1px at 150px 40px, #ffffff, transparent),
+    radial-gradient(2px 2px at 180px 120px, #eeeeee, transparent);
+  background-repeat: repeat;
+  background-size: 200px 200px;
+  animation: moveStars 100s linear infinite;
+  opacity: 0.8;
+}
+
+/* Camada 2 de estrelas - média */
+.stars2 {
+  background-image: 
+    radial-gradient(1px 1px at 100px 120px, #ffffff, transparent),
+    radial-gradient(1px 1px at 150px 150px, #eeeeee, transparent),
+    radial-gradient(1px 1px at 50px 100px, #dddddd, transparent),
+    radial-gradient(2px 2px at 200px 80px, #ffffff, transparent),
+    radial-gradient(1px 1px at 80px 180px, #eeeeee, transparent);
+  background-repeat: repeat;
+  background-size: 250px 250px;
+  animation: moveStars 150s linear infinite;
+  opacity: 0.6;
+}
+
+/* Camada 3 de estrelas - lenta */
+.stars3 {
+  background-image: 
+    radial-gradient(1px 1px at 75px 75px, #ffffff, transparent),
+    radial-gradient(2px 2px at 175px 175px, #eeeeee, transparent),
+    radial-gradient(1px 1px at 120px 220px, #ffffff, transparent),
+    radial-gradient(1px 1px at 30px 150px, #dddddd, transparent);
+  background-repeat: repeat;
+  background-size: 300px 300px;
+  animation: moveStars 200s linear infinite;
+  opacity: 0.5;
+}
+
+/* Card de login */
+.login-card-wrapper {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  max-width: 450px;
+  padding: 0 1rem;
+}
+
+.login-card {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 24px;
+  padding: 2.5rem;
+  box-shadow: 
+    0 8px 32px 0 rgba(0, 0, 0, 0.37),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* Header do login */
+.login-header {
   text-align: center;
-  margin-bottom: 24px;
+  margin-bottom: 2rem;
+}
+
+.login-header h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 0.75rem 0;
+  letter-spacing: -0.02em;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.header-line {
+  height: 4px;
+  width: 80px;
+  background: linear-gradient(90deg, #22d3ee 0%, #a855f7 100%);
+  margin: 0 auto;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(34, 211, 238, 0.5);
+}
+
+/* Formulário */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
 }
 
 .form-group {
-  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
 }
 
 .form-group label {
   display: block;
-  margin-bottom: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #e5e7eb;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.01em;
 }
 
 .form-group input {
   width: 100%;
-  padding: 10px;
+  padding: 0.875rem 1rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 12px;
+  color: #ffffff;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  outline: none;
+  font-family: inherit;
 }
 
-.login-box button {
+.form-group input::placeholder {
+  color: #9ca3af;
+}
+
+.form-group input:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #22d3ee;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.3);
+}
+
+.form-group input:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* Botão de login */
+.login-button {
   width: 100%;
-  padding: 12px;
-  background: #2a5298;
-  color: white;
+  padding: 0.875rem 1rem;
+  background: linear-gradient(135deg, #06b6d4 0%, #9333ea 100%);
+  color: #ffffff !important;
+  font-weight: 600;
+  font-size: 1rem;
   border: none;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(147, 51, 234, 0.4);
   cursor: pointer;
+  transition: all 0.3s ease;
+  letter-spacing: 0.02em;
+  margin-top: 0.5rem;
+  font-family: inherit;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+}
+
+.login-button:hover {
+  background: linear-gradient(135deg, #0891b2 0%, #7e22ce 100%);
+  box-shadow: 0 6px 20px rgba(34, 211, 238, 0.5);
+  transform: translateY(-2px);
+}
+
+.login-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 10px rgba(147, 51, 234, 0.4);
+}
+
+/* Responsivo */
+@media (max-width: 640px) {
+  .login-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .login-header h2 {
+    font-size: 2rem;
+  }
+
+  .form-group input {
+    padding: 0.75rem;
+  }
+
+  .login-button {
+    padding: 0.75rem;
+  }
+}
+
+@media (max-width: 400px) {
+  .login-card-wrapper {
+    padding: 0 0.75rem;
+  }
+
+  .login-header h2 {
+    font-size: 1.75rem;
+  }
 }
